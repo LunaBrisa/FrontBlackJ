@@ -1,0 +1,390 @@
+.host-controls {
+  background: var(--card-bg);
+  backdrop-filter: blur(15px);
+  border: 1px solid var(--gold);
+  border-radius: 20px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow);
+}
+
+.controls-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.controls-header h3 {
+  color: var(--gold);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.players-count {
+  background: rgba(241, 196, 15, 0.2);
+  color: var(--gold);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-weight: 600;
+  border: 1px solid var(--gold);
+}
+
+/* 🔧 MEJORAR PANEL DE SOLICITUDES DE CARTAS */
+.card-requests-panel {
+  background: linear-gradient(135deg, rgba(46, 204, 113, 0.15), rgba(39, 174, 96, 0.1));
+  border: 2px solid var(--light-green);
+  border-radius: 20px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  animation: cardRequestPulse 2s infinite;
+  box-shadow: 
+    0 10px 30px rgba(46, 204, 113, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+@keyframes cardRequestPulse {
+  0%, 100% {
+    box-shadow: 
+      0 10px 30px rgba(46, 204, 113, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+  50% {
+    box-shadow: 
+      0 15px 40px rgba(46, 204, 113, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+  }
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid rgba(46, 204, 113, 0.3);
+}
+
+.panel-header h4 {
+  color: var(--light-green);
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.panel-header h4::before {
+  content: '🃏';
+  font-size: 1.8rem;
+  animation: bounce 1s infinite;
+}
+
+.requests-count {
+  background: linear-gradient(45deg, var(--light-green), var(--primary-green));
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 1rem;
+  min-width: 40px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);
+  animation: countPulse 1.5s infinite;
+}
+
+@keyframes countPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.requests-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* 🔧 MEJORAR DISEÑO DE CADA SOLICITUD */
+.request-item {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  border: 1px solid rgba(46, 204, 113, 0.3);
+  border-radius: 20px;
+  padding: 2rem;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.request-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--light-green), var(--primary-green));
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.request-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(46, 204, 113, 0.3);
+  border-color: var(--light-green);
+}
+
+.player-info {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.player-avatar {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(45deg, var(--primary-green), var(--light-green));
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.4rem;
+  box-shadow: 0 8px 20px rgba(46, 204, 113, 0.4);
+  border: 3px solid rgba(255, 255, 255, 0.2);
+}
+
+.player-details {
+  flex: 1;
+}
+
+.player-details strong {
+  color: white;
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.player-stats {
+  display: flex;
+  gap: 2rem;
+  font-size: 0.95rem;
+}
+
+.cards-count {
+  color: var(--gold);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cards-count::before {
+  content: '🎴';
+}
+
+.points {
+  color: var(--light-green);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.points::before {
+  content: '🎯';
+}
+
+/* 🔧 MEJORAR MENSAJE DE SOLICITUD */
+.request-message {
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.2));
+  padding: 1.5rem;
+  border-radius: 15px;
+  color: #ecf0f1;
+  font-style: italic;
+  margin-bottom: 2rem;
+  border-left: 4px solid var(--light-green);
+  position: relative;
+  font-size: 1.1rem;
+}
+
+.request-message::before {
+  content: '"';
+  position: absolute;
+  top: -10px;
+  left: 10px;
+  font-size: 3rem;
+  color: var(--light-green);
+  opacity: 0.5;
+}
+
+.request-message::after {
+  content: '"';
+  position: absolute;
+  bottom: -20px;
+  right: 10px;
+  font-size: 3rem;
+  color: var(--light-green);
+  opacity: 0.5;
+}
+
+/* 🔧 BOTONES DE ACCIÓN MÁS ATRACTIVOS */
+.request-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.approve-btn, .reject-btn {
+  flex: 1;
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 15px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.approve-btn {
+  background: linear-gradient(45deg, var(--light-green), var(--primary-green));
+  color: white;
+  box-shadow: 0 8px 25px rgba(46, 204, 113, 0.4);
+}
+
+.approve-btn::before {
+  content: '✅';
+  margin-right: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.approve-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(46, 204, 113, 0.6);
+}
+
+.reject-btn {
+  background: linear-gradient(45deg, #e74c3c, #c0392b);
+  color: white;
+  box-shadow: 0 8px 25px rgba(231, 76, 60, 0.4);
+}
+
+.reject-btn::before {
+  content: '❌';
+  margin-right: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.reject-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(231, 76, 60, 0.6);
+}
+
+/* 🔧 ANIMACIÓN DE URGENCIA */
+.urgent-request {
+  animation: urgentBlink 1s infinite;
+}
+
+@keyframes urgentBlink {
+  0%, 50% { border-color: var(--light-green); }
+  51%, 100% { border-color: #ff6b6b; }
+}
+
+/* 🔧 CONTADOR DE TIEMPO */
+.request-timer {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(0, 0, 0, 0.7);
+  color: var(--gold);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* 🔧 ESTADO DE SOLICITUD PENDIENTE */
+.pending-indicator {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 20px;
+  height: 20px;
+  background: #ff6b6b;
+  border-radius: 50%;
+  animation: pulse 1s infinite;
+}
+
+/* Resto del CSS existente... */
+.start-game-panel {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.panel-content h4 {
+  color: var(--light-green);
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.panel-content p {
+  color: #bdc3c7;
+  margin-bottom: 1rem;
+}
+
+.waiting-players {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(241, 196, 15, 0.3);
+  border-top: 2px solid var(--gold);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.start-btn {
+  background: linear-gradient(45deg, var(--light-green), var(--primary-green));
+  color: white;
+  border: none;
+  border-radius: var(--border-radius);
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.start-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(46, 204, 113, 0.4);
+}
+
+.start-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

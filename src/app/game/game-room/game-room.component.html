@@ -1,0 +1,143 @@
+<div class="game-room-container">
+  @if (isLoading()) {
+    <div class="loading-overlay">
+      <div class="spinner-large"></div>
+      <p>Cargando partida...</p>
+    </div>
+  } @else {
+    <!-- Header de la partida -->
+    <header class="game-header">
+      <div class="header-content">
+        <div class="game-info">
+          <h1>🎰 Partida: {{ game()?.code }}</h1>
+          <div class="status-badge" [class]="game()?.status">
+            @switch (game()?.status) {
+              @case ('waiting') { 🕐 Esperando jugadores }
+              @case ('in_progress') { 🎮 En progreso }
+              @case ('finished') { 🏆 Terminada }
+            }
+          </div>
+          
+          <!-- 🔧 INDICADOR DE PERMISOS -->
+          @if (canSeeAllCards()) {
+            <div class="permission-badge host">
+              👑 Vista de Anfitrión - Puedes ver todas las cartas
+            </div>
+          }
+        </div>
+        
+        <div class="header-actions">
+          @if (isHost()) {
+            <span class="host-badge">👑 Anfitrión</span>
+          }
+          <button class="abandon-btn" (click)="onAbandonGame()">
+            🚪 Salir
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mensajes -->
+    @if (errorMessage()) {
+      <div class="alert alert-error">
+        <span class="alert-icon">⚠️</span>
+        {{ errorMessage() }}
+      </div>
+    }
+
+    @if (successMessage()) {
+      <div class="alert alert-success">
+        <span class="alert-icon">✅</span>
+        {{ successMessage() }}
+      </div>
+    }
+
+    <!-- Controles del anfitrión -->
+    @if (isHost()) {
+      <app-host-controls
+        [game]="game()"
+        [gameStarted]="gameStarted()"
+        [showCardRequest]="showCardRequest()"
+        [pendingRequests]="pendingRequests()"
+        (startGame)="onStartGame()"
+        (approveCard)="onApproveCard($event)"
+        (rejectCard)="onRejectCard($event)"
+      />
+    }
+
+    <!-- Mesa de juego -->
+    <main class="game-main">
+      <!-- 🔧 GAME BOARD CON PERMISOS -->
+      <app-game-board
+        [game]="game()"
+        [currentUser]="currentUser()"
+        [isHost]="isHost()"
+        [gameStarted]="gameStarted()"
+        [canSeeAllCards]="canSeeAllCards()"
+        [userPermissions]="userPermissions()"
+      />
+
+      <!-- 🔧 MANO DEL JUGADOR - SOLO PARA JUGADORES REGULARES (NO ANFITRIÓN) -->
+      @if (gameStarted() && currentPlayer() && !isHost()) {
+        <app-player-hand
+          [cards]="playerCards"
+          [totalPoints]="totalPoints"
+          [isMyTurn]="isMyTurn()"
+          [canRequestCard]="canRequestCard()"
+          [maxCards]="6"
+          [canSeeCards]="true"
+          [isCurrentUser]="true"
+          (requestCard)="onRequestCard()"
+          (finishTurn)="onFinishTurn()"
+        />
+      }
+
+      <!-- 🔧 CONTROLES PARA JUGADORES QUE SE PASARON DE 21 - SOLO PARA JUGADORES REGULARES -->
+      @if (gameStarted() && isMyTurn() && (currentPlayer()?.totalPoints || 0) > 21 && (currentPlayer()?.cards?.length || 0) > 0 && !isHost()) {
+        <div class="bust-controls">
+          <div class="bust-panel">
+            <h4>💥 ¡Te pasaste!</h4>
+            <p>Has superado los 21 puntos. Tu turno terminará automáticamente.</p>
+            
+            <div class="bust-actions">
+              <button 
+                class="finish-turn-btn urgent"
+                (click)="onFinishTurn()"
+              >
+                ⏭️ Terminar Turno (Obligatorio)
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+
+      <!-- 🔧 INFORMACIÓN DE DEBUG MEJORADA -->
+      @if (!gameStarted()) {
+        <div class="debug-info" style="background: #f39c12; padding: 10px; margin: 10px 0;">
+          <strong>🔧 DEBUG INFO - ¿Por qué no inicia el juego?</strong><br>
+          Game Status: <strong>{{ game()?.status }}</strong><br>
+          Game Started Signal: <strong>{{ gameStarted() }}</strong><br>
+          Should be started?: <strong>{{ game()?.status === 'in_progress' ? 'YES' : 'NO' }}</strong><br>
+          Players Count: <strong>{{ game()?.players?.length || 0 }}</strong><br>
+          Is Host: <strong>{{ isHost() }}</strong><br>
+          Current Turn: <strong>{{ game()?.currentTurnPlayerId || 'null' }}</strong>
+        </div>
+      }
+    </main>
+
+    <!-- 🔧 INFORMACIÓN DE TURNO -->
+    @if (gameStarted()) {
+      <div class="turn-info">
+        @if (isMyTurn()) {
+          <div class="my-turn">
+            ⚡ ¡ES TU TURNO!
+          </div>
+        } @else {
+          <div class="waiting-turn">
+            ⏳ Esperando tu turno...
+          </div>
+        }
+      </div>
+    }
+  }
+</div>

@@ -1,0 +1,140 @@
+<div class="host-controls">
+  <div class="controls-header">
+    <h3>👑 Panel de Anfitrión</h3>
+    <div class="players-count">
+      Jugadores: {{ playersCount }}/{{ maxPlayers }}
+    </div>
+  </div>
+
+  <!-- Panel de inicio de juego -->
+  @if (!gameStarted) {
+    <div class="start-game-panel">
+      <div class="panel-content">
+        <h4>🎮 Iniciar Partida</h4>
+        <p>Necesitas al menos 2 jugadores para comenzar</p>
+        
+        @if (playersCount < 2) {
+          <div class="waiting-players">
+            <div class="spinner"></div>
+            <span>Esperando más jugadores...</span>
+          </div>
+        } @else {
+          <button 
+            class="start-btn"
+            [disabled]="!canStartGame"
+            (click)="onStartGame()"
+          >
+            🚀 Comenzar Juego
+          </button>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- 🔧 PANEL MEJORADO DE SOLICITUDES DE CARTAS -->
+  @if (showCardRequest && pendingRequests.length > 0) {
+    <div class="card-requests-panel">
+      <div class="panel-header">
+        <h4>Solicitudes de Cartas</h4>
+        <span class="requests-count">{{ pendingRequests.length }}</span>
+      </div>
+
+      <div class="requests-list">
+        @for (request of pendingRequests; track request.playerId) {
+          <div class="request-item" [class.urgent-request]="request.urgent">
+            <div class="pending-indicator"></div>
+            
+            @if (isRequestOld(request.requestedAt)) {
+              <div class="request-timer">
+                ⏰ {{ getRequestAge(request.requestedAt) }}
+              </div>
+            }
+
+            <div class="player-info">
+              <div class="player-avatar">
+                {{ getPlayerInitial(request.player?.fullName) }}
+              </div>
+              <div class="player-details">
+                <strong>{{ request.player?.fullName || 'Jugador Desconocido' }}</strong>
+                <div class="player-stats">
+                  <span class="cards-count">{{ request.player?.currentCards || 0 }}/6 cartas</span>
+                  <span class="points">{{ request.player?.totalPoints || 0 }}/21 puntos</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="request-message">
+              {{ request.message || 'Solicita una carta' }}
+            </div>
+
+            <div class="request-actions">
+              <button 
+                class="approve-btn"
+                (click)="onApproveCard(request.playerId)"
+                [disabled]="!canApproveCard(request.player)"
+              >
+                Aprobar Carta
+              </button>
+              <button 
+                class="reject-btn"
+                (click)="onRejectCard(request.playerId)"
+              >
+                Rechazar
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- Información del juego en progreso -->
+  @if (gameStarted) {
+    <div class="game-status-panel">
+      <h4>📊 Estado del Juego</h4>
+      <div class="game-stats">
+        <div class="stat-item">
+          <span class="stat-label">Estado:</span>
+          <span class="stat-value">{{ game?.status }}</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Turno actual:</span>
+          <span class="stat-value">
+            @if (game?.currentTurnPlayerId) {
+              {{ getCurrentPlayerName() }}
+            } @else {
+              Esperando...
+            }
+          </span>
+        </div>
+        @if (pendingRequests.length > 0) {
+          <div class="stat-item">
+            <span class="stat-label">Solicitudes pendientes:</span>
+            <span class="stat-value urgent">{{ pendingRequests.length }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- Controles adicionales -->
+  <div class="additional-controls">
+    <div class="control-item">
+      <span class="control-icon">👑</span>
+      <span class="control-text">Como anfitrión, solo administras el juego y las cartas</span>
+    </div>
+    <div class="control-item">
+      <span class="control-icon">🃏</span>
+      <span class="control-text">Aprueba o rechaza las solicitudes de cartas de los jugadores</span>
+    </div>
+    <div class="control-item">
+      <span class="control-icon">⏰</span>
+      <span class="control-text">Las solicitudes expiran automáticamente después de 5 minutos</span>
+    </div>
+    <!-- 🔧 NUEVO MENSAJE CLARIFICADOR -->
+    <div class="control-item important">
+      <span class="control-icon">⚠️</span>
+      <span class="control-text">IMPORTANTE: Como anfitrión, no participas como jugador</span>
+    </div>
+  </div>
+</div>

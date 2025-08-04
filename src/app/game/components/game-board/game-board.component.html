@@ -1,0 +1,152 @@
+<div class="game-board">
+  @if (gameStarted && game?.players) {
+    <div class="players-area">
+      <!-- 🔧 LÍNEA 4: Error "Object is possibly 'null'" - CORREGIDO -->
+      @for (player of game!.players; track player.id) {
+        <div class="player-section" 
+             [class.current-turn]="game?.currentTurnPlayerId === player.id"
+             [class.is-current-user]="player.id === currentUser?.id"
+             [class.is-bust]="isPlayerBust(player) && canSeePlayerCards(player)"
+             [class.has-blackjack]="hasPlayerBlackjack(player) && canSeePlayerCards(player)">
+          
+          <!-- Header del jugador -->
+          <div class="player-header">
+            <h4>
+              {{ player.fullName }}
+              @if (player.id === currentUser?.id) {
+                <span class="you-indicator">(Tú)</span>
+              }
+            </h4>
+            
+            <!-- 🔧 PUNTOS O CANTIDAD DE CARTAS SEGÚN PERMISOS -->
+            <div class="player-stats">
+              @if (canSeePlayerCards(player)) {
+                <span class="points" 
+                      [class.bust]="isPlayerBust(player)"
+                      [class.blackjack]="hasPlayerBlackjack(player)">
+                  {{ player.totalPoints }} pts
+                </span>
+              } @else {
+                <span class="cards-count">
+                  {{ getHiddenCardsCount(player) }} cartas
+                </span>
+              }
+              
+              @if (game?.currentTurnPlayerId === player.id) {
+                <span class="turn-indicator">⚡ Su turno</span>
+              }
+            </div>
+          </div>
+
+          <!-- Cartas del jugador -->
+          <div class="player-cards">
+            <!-- 🔧 CARTAS VISIBLES -->
+            @for (card of getPlayerCardsToShow(player); track card.rank + card.suit) {
+              <div class="card visible">
+                <div class="card-content">
+                  <div class="card-suit" [style.color]="getSuitColor(card.suit)">
+                    {{ getSuitSymbol(card.suit) }}
+                  </div>
+                  <div class="card-rank">{{ card.rank }}</div>
+                  <div class="card-value">{{ card.value }}pts</div>
+                </div>
+              </div>
+            }
+
+            <!-- 🔧 CARTAS OCULTAS -->
+            @for (hiddenCard of Array(getHiddenCardsCount(player)); track $index) {
+              <div class="card hidden">
+                <div class="card-back">
+                  <div class="card-back-pattern">🃏</div>
+                  <div class="card-back-text">Oculta</div>
+                </div>
+              </div>
+            }
+
+            <!-- 🔧 SLOTS VACÍOS - Cambiar ?. por . según warning -->
+            @if (canSeePlayerCards(player)) {
+              @for (emptySlot of Array(6 - (player.cards.length || 0)); track $index) {
+                <div class="card-slot empty">
+                  <span class="slot-text">Libre</span>
+                </div>
+              }
+            }
+          </div>
+
+          <!-- Estado del jugador -->
+          <div class="player-status">
+            @if (player.status === 'finished') {
+              @if (isPlayerBust(player) && canSeePlayerCards(player)) {
+                <span class="status bust">💥 Bust! ({{ player.totalPoints }})</span>
+              } @else if (hasPlayerBlackjack(player) && canSeePlayerCards(player)) {
+                <span class="status blackjack">🎯 BlackJack!</span>
+              } @else {
+                <span class="status finished">✅ Terminó</span>
+              }
+            } @else if (player.cardRequestStatus === 'pending') {
+              <span class="status pending">🕐 Esperando carta...</span>
+            } @else if (game?.currentTurnPlayerId === player.id) {
+              <span class="status playing">🎮 Jugando</span>
+            } @else {
+              <span class="status waiting">⏳ Esperando</span>
+            }
+          </div>
+
+          <!-- 🔧 INDICADOR DE PERMISOS PARA DEBUG -->
+          @if (canSeeAllCards && player.id !== currentUser?.id) {
+            <div class="permission-indicator">
+              👑 Vista privilegiada
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- 🔧 INFORMACIÓN GENERAL DEL JUEGO -->
+    <div class="game-status">
+      <div class="status-item">
+        <span class="label">Jugadores:</span>
+        <!-- 🔧 LÍNEA 108: Error "Object is posiblemente 'null'" - CORREGIDO -->
+        <span class="value">{{ game!.players.length || 0 }} / {{ game!.maxPlayers }}</span>
+      </div>
+      
+      <!-- 🔧 LÍNEA 111: Error "Object is posiblemente 'null'" - CORREGIDO -->
+      @if (game!.currentTurnPlayerId) {
+        <div class="status-item">
+          <span class="label">Turno actual:</span>
+          <span class="value">{{ getCurrentPlayerName() }}</span>
+        </div>
+      }
+      
+      @if (canSeeAllCards) {
+        <div class="status-item host-info">
+          <span class="label">👑 Modo Anfitrión:</span>
+          <span class="value">Viendo todas las cartas</span>
+        </div>
+      }
+    </div>
+  } @else {
+    <!-- Estado de espera -->
+    <div class="waiting-state">
+      <h3>🕐 Esperando que inicie la partida...</h3>
+      <p>El anfitrión debe iniciar el juego cuando todos estén listos.</p>
+      
+      @if (game?.players) {
+        <div class="players-waiting">
+          <h4>Jugadores conectados:</h4>
+          <ul>
+            <!-- 🔧 LÍNEA 135: Error "Object is posiblemente 'null'" - CORREGIDO -->
+            @for (player of game!.players; track player.id) {
+              <li>
+                {{ player.fullName }}
+                @if (player.id === currentUser?.id) {
+                  <span class="you-indicator">(Tú)</span>
+                }
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  }
+</div>

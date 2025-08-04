@@ -1,0 +1,138 @@
+<div class="player-hand" [class]="statusClass">
+  <div class="hand-header">
+    <div class="hand-info">
+      <h3>🃏 Tu Mano</h3>
+      <div class="status-message" [class]="statusClass">
+        {{ statusMessage }}
+      </div>
+    </div>
+    
+    <div class="hand-stats">
+      <div class="stat points" [class]="statusClass">
+        <span class="stat-label">Puntos:</span>
+        <span class="stat-value">{{ totalPoints }}/21</span>
+      </div>
+      <div class="stat cards">
+        <span class="stat-label">Cartas:</span>
+        <span class="stat-value">{{ cards.length }}/{{ maxCards }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cartas del jugador -->
+  <div class="cards-container">
+    <div class="cards-grid">
+      @for (card of cards; track $index) {
+        <div class="card-wrapper" [style.animation-delay]="$index * 0.1 + 's'">
+          <!-- 🔧 CARTA SIMPLE SIN COMPONENTE EXTERNO -->
+          <div class="card-display">
+            <div class="card-header">
+              <span class="card-rank">{{ card.rank }}</span>
+              <span class="card-suit" [style.color]="getSuitColor(card.suit)">
+                {{ getSuitSymbol(card.suit) }}
+              </span>
+            </div>
+            <div class="card-center">
+              <span class="card-suit-large" [style.color]="getSuitColor(card.suit)">
+                {{ getSuitSymbol(card.suit) }}
+              </span>
+            </div>
+            <div class="card-footer">
+              <span class="card-value">{{ card.value }}pts</span>
+            </div>
+          </div>
+        </div>
+      }
+      
+      <!-- Slots vacíos para cartas futuras -->
+      @for (empty of Array(cardsRemaining); track $index) {
+        <div class="empty-slot">
+          <div class="slot-content">
+            <span class="slot-icon">🃏</span>
+            <span class="slot-text">Slot {{ cards.length + $index + 1 }}</span>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Controles del jugador -->
+  <div class="player-controls">
+    @if (isMyTurn) {
+      <!-- 🔧 MOSTRAR CONTROLES CUANDO ES EL TURNO -->
+      <div class="turn-controls">
+        <!-- 🔧 BOTÓN PEDIR CARTA: Solo si NO está bust y puede pedir -->
+        @if (!isBust) {
+          <button 
+            class="action-btn request-btn"
+            [disabled]="!canRequestCard"
+            (click)="onRequestCard()"
+          >
+            🎯 Pedir Carta
+            @if (!canRequestCard && cards.length < maxCards) {
+              <span class="btn-subtitle">Máximo alcanzado</span>
+            }
+          </button>
+        }
+
+        <!-- 🔧 BOTÓN TERMINAR TURNO: SIEMPRE disponible cuando es su turno -->
+        <button 
+          class="action-btn finish-btn"
+          [class.urgent]="isBust"
+          (click)="onFinishTurn()"
+        >
+          @if (isBust) {
+            ⏭️ Terminar Turno (Obligatorio)
+          } @else {
+            ✋ Terminar Turno
+          }
+        </button>
+      </div>
+
+      <!-- 🔧 MENSAJES DE ESTADO -->
+      @if (isBust) {
+        <div class="game-over-message bust">
+          <span class="icon">💥</span>
+          <div class="message">
+            <strong>¡Te pasaste de 21!</strong>
+            <p>Debes terminar tu turno</p>
+          </div>
+        </div>
+      } @else if (isBlackjack) {
+        <div class="game-over-message blackjack">
+          <span class="icon">🎯</span>
+          <div class="message">
+            <strong>¡BlackJack perfecto!</strong>
+            <p>21 puntos exactos</p>
+          </div>
+        </div>
+      } @else {
+        <div class="turn-hint">
+          💡 <strong>Consejo:</strong> 
+          @if (totalPoints < 17) {
+            Puedes arriesgarte por más puntos
+          } @else if (totalPoints < 21) {
+            ¡Cuidado! Estás cerca del límite
+          }
+        </div>
+      }
+    } @else {
+      <!-- 🔧 MENSAJE CUANDO NO ES SU TURNO -->
+      <div class="waiting-message">
+        <span class="waiting-icon">⏳</span>
+        <span>Esperando tu turno...</span>
+      </div>
+    }
+  </div>
+
+  <!-- Información adicional -->
+  <div class="hand-footer">
+    <div class="cards-summary">
+      @for (card of cards; track $index) {
+        <span class="card-summary" [style.color]="getSuitColor(card.suit)">
+          {{ card.rank }}{{ getSuitSymbol(card.suit) }}
+        </span>
+      }
+    </div>
+  </div>
+</div>

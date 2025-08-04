@@ -1,0 +1,139 @@
+<div class="dashboard-container">
+  <header class="dashboard-header">
+    <div class="header-content">
+      <h1>🎰 BlackJack Casino</h1>
+      <div class="user-info">
+        <span class="welcome">¡Hola, {{ currentUser()?.fullName }}!</span>
+        <button class="logout-btn" (click)="logout()">
+          🚪 Cerrar Sesión
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-main">
+    <div class="main-content">
+      <section class="hero-section">
+        <h2>¿Qué quieres hacer hoy?</h2>
+        <p>Elige una opción para comenzar tu experiencia en el casino</p>
+      </section>
+
+      @if (errorMessage()) {
+        <div class="alert alert-error">
+          <span class="alert-icon">⚠️</span>
+          {{ errorMessage() }}
+        </div>
+      }
+
+      @if (successMessage()) {
+        <div class="alert alert-success">
+          <span class="alert-icon">✅</span>
+          {{ successMessage() }}
+        </div>
+      }
+
+      <div class="actions-grid">
+        <!-- Crear Partida -->
+        <div class="action-card host-card">
+          <div class="card-icon">👑</div>
+          <h3>Ser Anfitrión</h3>
+          <p>Crea una nueva partida y administra el juego. Controla el reparto de cartas y gestiona a los jugadores.</p>
+          
+          <div class="card-features">
+            <div class="feature">✨ Controla el juego</div>
+            <div class="feature">🎯 Administra jugadores</div>
+            <div class="feature">🃏 Reparte cartas</div>
+          </div>
+
+          <button 
+            class="action-btn primary-btn"
+            (click)="createGame()"
+            [disabled]="isCreatingGame()"
+          >
+            @if (isCreatingGame()) {
+              <span class="spinner"></span>
+              Creando partida...
+            } @else {
+              🚀 Crear Partida
+            }
+          </button>
+        </div>
+
+        <!-- Unirse a Partida -->
+        <div class="action-card player-card">
+          <div class="card-icon">🎲</div>
+          <h3>Unirse a Partida</h3>
+          <p>Únete a una partida existente usando el código de sala. Compite contra otros jugadores.</p>
+          
+          <div class="card-features">
+            <div class="feature">🏆 Compite por la victoria</div>
+            <div class="feature">👥 Juega con otros</div>
+            <div class="feature">⚡ Acción en tiempo real</div>
+          </div>
+
+          <form [formGroup]="joinGameForm" (ngSubmit)="joinGame()" class="join-form">
+            <div class="form-group">
+              <label for="gameCode">Código de Partida</label>
+              <input 
+                id="gameCode"
+                type="text"
+                formControlName="gameCode"
+                placeholder="ABC123"
+                maxlength="6"
+                (input)="onGameCodeInput($event)"
+                [class.error]="getGameCodeError()"
+              >
+              @if (getGameCodeError()) {
+                <span class="field-error">{{ getGameCodeError() }}</span>
+              }
+            </div>
+
+            <button 
+              type="submit"
+              class="action-btn secondary-btn"
+              [disabled]="isJoiningGame() || joinGameForm.invalid"
+            >
+              @if (isJoiningGame()) {
+                <span class="spinner"></span>
+                Uniéndose...
+              } @else {
+                🎯 Unirse a Partida
+              }
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Información del Juego -->
+      <section class="game-info">
+        <h3>📋 Recordatorio de las Reglas</h3>
+        <div class="rules-grid">
+          <div class="rule-item">
+            <span class="rule-icon">🎪</span>
+            <div>
+              <strong>Anfitrión:</strong> Administra el juego sin participar
+            </div>
+          </div>
+          <div class="rule-item">
+            <span class="rule-icon">👥</span>
+            <div>
+              <strong>Jugadores:</strong> De 2 a 4 jugadores por partida
+            </div>
+          </div>
+          <div class="rule-item">
+            <span class="rule-icon">🃏</span>
+            <div>
+              <strong>Cartas:</strong> A=1, J=11, Q=12, K=13 puntos
+            </div>
+          </div>
+          <div class="rule-item">
+            <span class="rule-icon">🏆</span>
+            <div>
+              <strong>Victoria:</strong> Más cerca de 21 sin pasarse
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>

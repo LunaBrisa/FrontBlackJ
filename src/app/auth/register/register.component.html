@@ -1,0 +1,101 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="card-header">
+      <h2>🎰 Crear Cuenta</h2>
+      <p>Únete al casino y comienza a jugar</p>
+    </div>
+
+    @if (errorMessage()) {
+      <div class="error-alert">
+        <span class="error-icon">⚠️</span>
+        {{ errorMessage() }}
+      </div>
+    }
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="auth-form">
+      <div class="form-group">
+        <label for="fullName">👤 Nombre Completo</label>
+        <input 
+          id="fullName" 
+          type="text" 
+          formControlName="fullName" 
+          placeholder="Tu nombre completo"
+          [class.error]="getFieldError('fullName')"
+        >
+        @if (getFieldError('fullName')) {
+          <span class="field-error">{{ getFieldError('fullName') }}</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="email">📧 Email</label>
+        <input 
+          id="email" 
+          type="email" 
+          formControlName="email" 
+          placeholder="tu@email.com"
+          [class.error]="getFieldError('email')"
+        >
+        @if (getFieldError('email')) {
+          <span class="field-error">{{ getFieldError('email') }}</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="password">🔒 Contraseña</label>
+        <input 
+          id="password" 
+          type="password" 
+          formControlName="password"
+          placeholder="••••••••"
+          [class.error]="getFieldError('password')"
+        >
+        @if (getFieldError('password')) {
+          <span class="field-error">{{ getFieldError('password') }}</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">🔐 Confirmar Contraseña</label>
+        <input 
+          id="confirmPassword" 
+          type="password" 
+          formControlName="confirmPassword"
+          placeholder="••••••••"
+          [class.error]="getFieldError('confirmPassword')"
+        >
+        @if (getFieldError('confirmPassword')) {
+          <span class="field-error">{{ getFieldError('confirmPassword') }}</span>
+        }
+      </div>
+
+      <button 
+        type="submit" 
+        class="submit-btn"
+        [disabled]="isLoading()"
+      >
+        @if (isLoading()) {
+          <span class="spinner"></span>
+          Creando cuenta...
+        } @else {
+          🎲 Crear Cuenta
+        }
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      <p>¿Ya tienes cuenta? 
+        <a routerLink="/login" class="link">Inicia sesión aquí</a>
+      </p>
+      <a routerLink="/" class="back-link">← Volver al inicio</a>
+    </div>
+  </div>
+
+  <div class="background-elements">
+    <div class="floating-card card-1">🎲</div>
+    <div class="floating-card card-2">🃏</div>
+    <div class="floating-card card-3">♣️</div>
+    <div class="floating-card card-4">♥️</div>
+    <div class="floating-card card-5">🎰</div>
+  </div>
+</div>

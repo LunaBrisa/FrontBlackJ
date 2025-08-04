@@ -1,0 +1,30 @@
+ Cuatrimestre\Black-Jack\FrontEnd-BlackJack\src\app\app.css */
+/* Estilos base para la aplicación */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+  min-height: 100vh;
+  color: #ffffff;
+}
+
+/* Variables CSS para el tema casino verde */
+:root {
+  --primary-green: #1a8a3a;
+  --secondary-green: #16a085;
+  --dark-green: #0d5d25;
+  --light-green: #2ecc71;
+  --gold: #f1c40f;
+  --dark-gold: #d4af37;
+  --danger: #e74c3c;
+  --warning: #f39c12;
+  --dark-bg: #0f2027;
+  --card-bg: rgba(255, 255, 255, 0.1);
+  --border-radius: 12px;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}

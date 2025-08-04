@@ -1,0 +1,82 @@
+<div class="player-card" [class]="position + ' ' + statusClass" [class.current-user]="isCurrentUser">
+  <!-- Avatar y nombre del jugador -->
+  <div class="player-header">
+    <div class="player-avatar" [class]="statusClass">
+      <span class="avatar-text">{{ player.fullName.charAt(0).toUpperCase() }}</span>
+      <div class="status-indicator" [class]="statusClass">
+        {{ statusIcon }}
+      </div>
+    </div>
+    
+    <div class="player-info">
+      <div class="player-name">
+        {{ player.fullName }}
+        @if (isCurrentUser) {
+          <span class="you-indicator">TÚ</span>
+        }
+      </div>
+      <div class="player-status" [class]="statusClass">
+        {{ statusMessage }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Estadísticas del jugador -->
+  <div class="player-stats">
+    <div class="stat points" [class]="pointsClass">
+      <span class="stat-icon">🎯</span>
+      <span class="stat-value">{{ player.totalPoints }}/21</span>
+    </div>
+    <div class="stat cards">
+      <span class="stat-icon">🃏</span>
+      <span class="stat-value">{{ player.currentCards }}/6</span>
+    </div>
+  </div>
+
+  <!-- Cartas del jugador (solo algunas visibles) -->
+  @if (gameStarted && player.cards && player.cards.length > 0) {
+    <div class="player-cards">
+      <div class="cards-preview">
+        @for (card of player.cards.slice(0, 3); track $index) {
+          <div class="card-mini" [style.z-index]="$index" [style.transform]="'translateX(' + ($index * 15) + 'px)'">
+            @if (isCurrentUser) {
+              <app-card
+                [suit]="card.suit"
+                [rank]="card.rank"
+                [value]="card.value"
+                [size]="'small'"
+              />
+            } @else {
+              <app-card
+                [isHidden]="true"
+                [size]="'small'"
+              />
+            }
+          </div>
+        }
+        
+        @if (player.cards.length > 3) {
+          <div class="cards-overflow">
+            +{{ player.cards.length - 3 }}
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- Indicador de turno -->
+  @if (isCurrentTurn) {
+    <div class="turn-indicator">
+      <div class="turn-pulse"></div>
+      <span class="turn-text">TURNO</span>
+    </div>
+  }
+
+  <!-- Estado especial -->
+  @if (player.status === 'waiting_card') {
+    <div class="waiting-card-indicator">
+      <div class="spinner-mini"></div>
+      <span>Esperando carta...</span>
+    </div>
+  }
+</div>

@@ -1,0 +1,408 @@
+.game-board {
+  width: 100%;
+  min-height: 400px;
+  padding: 2rem;
+}
+
+.players-area {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.player-section {
+  background: rgba(44, 62, 80, 0.6);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.player-section.current-turn {
+  border-color: var(--primary-green);
+  box-shadow: 0 0 25px rgba(46, 204, 113, 0.4);
+  animation: turnPulse 2s infinite;
+}
+
+@keyframes turnPulse {
+  0%, 100% {
+    box-shadow: 0 0 25px rgba(46, 204, 113, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(46, 204, 113, 0.6);
+  }
+}
+
+.player-section.is-current-user {
+  border-color: var(--light-green);
+  background: rgba(46, 204, 113, 0.1);
+}
+
+.player-section.is-bust {
+  border-color: var(--danger);
+  background: rgba(231, 76, 60, 0.1);
+}
+
+.player-section.has-blackjack {
+  border-color: var(--gold);
+  background: rgba(241, 196, 15, 0.1);
+}
+
+.player-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.player-header h4 {
+  color: #ecf0f1;
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.you-indicator {
+  color: var(--primary-green);
+  font-weight: normal;
+  font-size: 0.9em;
+}
+
+.player-stats {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.points {
+  background: rgba(52, 152, 219, 0.2);
+  color: var(--primary-blue);
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-weight: 600;
+  border: 1px solid var(--primary-blue);
+}
+
+.points.bust {
+  background: rgba(231, 76, 60, 0.2);
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.points.blackjack {
+  background: rgba(241, 196, 15, 0.2);
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.cards-count {
+  background: rgba(149, 165, 166, 0.2);
+  color: #bdc3c7;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-weight: 500;
+  border: 1px solid #95a5a6;
+}
+
+.turn-indicator {
+  background: var(--primary-green);
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  animation: indicatorPulse 1.5s infinite;
+}
+
+@keyframes indicatorPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* 🔧 ESTILOS PARA CARTAS */
+.player-cards {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  min-height: 120px;
+  align-items: flex-start;
+}
+
+.card {
+  width: 80px;
+  height: 110px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  border: 2px solid;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.card.visible {
+  background: linear-gradient(135deg, #ecf0f1, #bdc3c7);
+  border-color: #95a5a6;
+  color: #2c3e50;
+}
+
+.card.visible:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.card.hidden {
+  background: linear-gradient(45deg, #2c3e50, #34495e);
+  border-color: #7f8c8d;
+  color: #ecf0f1;
+  cursor: not-allowed;
+}
+
+.card-content {
+  text-align: center;
+  line-height: 1.2;
+}
+
+.card-suit {
+  font-size: 1.2rem;
+  margin-bottom: 0.25rem;
+}
+
+.card-rank {
+  font-size: 1rem;
+  font-weight: bold;
+  margin-bottom: 0.25rem;
+}
+
+.card-value {
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
+
+.card-back {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.card-back-pattern {
+  font-size: 2rem;
+  opacity: 0.4;
+  animation: cardPulse 2s infinite;
+}
+
+.card-back-text {
+  font-size: 0.7rem;
+  opacity: 0.6;
+  margin-top: 0.25rem;
+}
+
+@keyframes cardPulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.7; }
+}
+
+.card-slot.empty {
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.slot-text {
+  font-size: 0.7rem;
+  opacity: 0.6;
+}
+
+/* 🔧 ESTADOS DE JUGADOR */
+.player-status {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+.status {
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.status.playing {
+  background: var(--primary-green);
+  color: white;
+}
+
+.status.waiting {
+  background: rgba(149, 165, 166, 0.2);
+  color: #bdc3c7;
+  border: 1px solid #95a5a6;
+}
+
+.status.pending {
+  background: rgba(241, 196, 15, 0.2);
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  animation: statusPulse 1.5s infinite;
+}
+
+.status.finished {
+  background: rgba(46, 204, 113, 0.2);
+  color: var(--light-green);
+  border: 1px solid var(--light-green);
+}
+
+.status.bust {
+  background: rgba(231, 76, 60, 0.2);
+  color: var(--danger);
+  border: 1px solid var(--danger);
+}
+
+.status.blackjack {
+  background: rgba(241, 196, 15, 0.2);
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  animation: blackjackGlow 2s infinite;
+}
+
+@keyframes statusPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes blackjackGlow {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(241, 196, 15, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(241, 196, 15, 0.6);
+  }
+}
+
+/* 🔧 INDICADOR DE PERMISOS */
+.permission-indicator {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: var(--gold);
+  color: #2c3e50;
+  padding: 0.25rem 0.5rem;
+  border-radius: 10px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  box-shadow: 0 2px 10px rgba(241, 196, 15, 0.3);
+}
+
+/* 🔧 INFORMACIÓN GENERAL DEL JUEGO */
+.game-status {
+  background: rgba(44, 62, 80, 0.4);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 1.5rem;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.status-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.status-item .label {
+  color: #bdc3c7;
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+}
+
+.status-item .value {
+  color: #ecf0f1;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.status-item.host-info .value {
+  color: var(--gold);
+}
+
+/* 🔧 ESTADO DE ESPERA */
+.waiting-state {
+  text-align: center;
+  padding: 3rem;
+  color: #ecf0f1;
+}
+
+.waiting-state h3 {
+  color: var(--primary-blue);
+  margin-bottom: 1rem;
+}
+
+.players-waiting {
+  margin-top: 2rem;
+  background: rgba(44, 62, 80, 0.4);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 1.5rem;
+}
+
+.players-waiting h4 {
+  color: var(--light-green);
+  margin-bottom: 1rem;
+}
+
+.players-waiting ul {
+  list-style: none;
+  padding: 0;
+}
+
+.players-waiting li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.players-waiting li:last-child {
+  border-bottom: none;
+}
+
+/* 🔧 RESPONSIVE */
+@media (max-width: 768px) {
+  .game-board {
+    padding: 1rem;
+  }
+  
+  .players-area {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .player-cards {
+    gap: 0.25rem;
+  }
+  
+  .card {
+    width: 60px;
+    height: 85px;
+  }
+  
+  .game-status {
+    flex-direction: column;
+    text-align: center;
+  }
+}

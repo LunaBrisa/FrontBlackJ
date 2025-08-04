@@ -1,0 +1,116 @@
+<div class="home-container">
+  <!-- Header -->
+  <header class="home-header">
+    <nav class="navbar">
+      <div class="nav-content">
+        <div class="logo">
+          <span class="logo-icon">🎰</span>
+          <span class="logo-text">BlackJack Casino</span>
+        </div>
+        
+        <div class="nav-actions">
+          <a routerLink="/login" class="nav-btn login-btn">
+            Iniciar Sesión
+          </a>
+          <a routerLink="/register" class="nav-btn register-btn">
+            Registrarse
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1 class="hero-title">
+          Bienvenido al
+          <span class="highlight">BlackJack Casino</span>
+        </h1>
+        <p class="hero-description">
+          Únete a la mesa más emocionante del casino virtual. 
+          Juega BlackJack en tiempo real con jugadores de todo el mundo.
+        </p>
+        
+        <div class="hero-actions">
+          <a routerLink="/register" class="cta-btn primary">
+            🎮 Comenzar a Jugar
+          </a>
+          <a routerLink="/login" class="cta-btn secondary">
+            🔑 Ya tengo cuenta
+          </a>
+        </div>
+      </div>
+      
+      <div class="hero-visual">
+        <div class="cards-showcase">
+          <div class="card-demo card-1">🂡</div>
+          <div class="card-demo card-2">🂱</div>
+          <div class="card-demo card-3">🃁</div>
+          <div class="card-demo card-4">🃑</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features">
+    <div class="features-content">
+      <h2 class="features-title">¿Por qué elegir nuestro casino?</h2>
+      
+      <div class="features-grid">
+        @for (feature of features; track $index) {
+          <div class="feature-card">
+            <div class="feature-icon">{{ feature.icon }}</div>
+            <h3 class="feature-title">{{ feature.title }}</h3>
+            <p class="feature-description">{{ feature.description }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- How to Play Section -->
+  <section class="how-to-play">
+    <div class="how-to-play-content">
+      <h2 class="section-title">¿Cómo jugar?</h2>
+      
+      <div class="steps-container">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h3>Regístrate</h3>
+            <p>Crea tu cuenta gratis en segundos</p>
+          </div>
+        </div>
+        
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h3>Únete o Crea</h3>
+            <p>Una partida nueva o únete a una existente</p>
+          </div>
+        </div>
+        
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h3>¡Juega!</h3>
+            <p>Disfruta del BlackJack en tiempo real</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-text">
+        <p>&copy; 2024 BlackJack Casino. Todos los derechos reservados.</p>
+        <p>Juega responsablemente. Solo para entretenimiento.</p>
+      </div>
+    </div>
+  </footer>
+</div>
